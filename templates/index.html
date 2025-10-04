@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Healthcare Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f9; }
+    #chatbox { width: 500px; margin: auto; border: 1px solid #ccc; padding: 15px; background: white; border-radius: 8px; }
+    .message { margin: 5px 0; padding: 8px; border-radius: 5px; max-width: 80%; }
+    .user { background: #d1e7dd; text-align: right; margin-left: auto; }
+    .bot { background: #f8d7da; text-align: left; margin-right: auto; }
+    #input-area { margin-top: 15px; display: flex; }
+    #userInput { flex: 1; padding: 10px; }
+    button { padding: 10px 15px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div id="chatbox">
+    <h2>Healthcare Chatbot</h2>
+    <div id="messages"></div>
+    <div id="input-area">
+      <input type="text" id="userInput" placeholder="Type your question..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      let inputField = document.getElementById("userInput");
+      let userText = inputField.value.trim();
+      if (!userText) return;
+
+      addMessage(userText, "user");
+      inputField.value = "";
+
+      let response = await fetch("/get_response", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userText })
+      });
+      
+      let data = await response.json();
+      addMessage(data.response, "bot");
+    }
+
+    function addMessage(text, sender) {
+      let messagesDiv = document.getElementById("messages");
+      let messageDiv = document.createElement("div");
+      messageDiv.classList.add("message", sender);
+      messageDiv.textContent = text;
+      messagesDiv.appendChild(messageDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+  </script>
+</body>
+</html>

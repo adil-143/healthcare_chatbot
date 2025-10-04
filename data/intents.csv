@@ -1,0 +1,13 @@
+text,intent,response
+"Hi","greetings","Hello! I am CareBot — how can I help you today?"
+"Hello","greetings","Hi there! How can I help you today?"
+"What are the symptoms of diabetes?","symptoms_query","Common symptoms include increased thirst, frequent urination, fatigue, and blurred vision. Please consult a doctor for diagnosis."
+"I have a fever and sore throat","symptoms_query","Fever and sore throat can be caused by viral or bacterial infections. Monitor your temperature; if it persists, see a healthcare provider."
+"How can I book an appointment?","appointment","You can book an appointment by calling the clinic or using our online scheduling portal. Would you like me to note preferred date/time?"
+"I want to schedule a doctor visit tomorrow","appointment","Please share preferred time and doctor (if any). I can record the request and help you book."
+"What are the side effects of ibuprofen?","medication_info","Common side effects: stomach upset, nausea, dizziness. If you have ulcers or kidney issues, consult a doctor first."
+"Can I take paracetamol with ibuprofen?","medication_info","Yes, they are sometimes used together but follow dosage guidelines. Ask a pharmacist or doctor for personalized advice."
+"What should I do for a nosebleed?","first_aid","Sit up and lean forward, pinch the soft part of the nose for 10-15 minutes. If bleeding doesn't stop, seek medical care."
+"How often should I get a checkup?","preventive_care","Adults should get a general checkup at least once a year; frequency may vary by health status and age."
+"What to do in a heart attack?","emergency","Call emergency services immediately. Chew aspirin if not allergic, and begin CPR if the person is unconscious and not breathing."
+"Thanks","thanks","You're welcome! If you need anything else, just ask."
